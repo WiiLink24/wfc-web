@@ -7,32 +7,43 @@
            ">
 </div>
 
+{% set start_step = {
+  "icon": "badge-question-mark",
+  "name": "How are you playing your game?",
+  "html": "<div class=\"flex flex-col sm:flex-row gap-3 justify-center\"><button id=\"method-disc\" class=\"flex-1 max-w-xs flex items-center justify-center gap-3 px-6 py-4 bg-gray-800 hover:bg-gray-700 text-white rounded-xl transition duration-200 font-semibold\"><img src=\"/static/icon/disc.svg\" alt=\"Game Disc\" class=\"w-5 h-5 invert\" />Game Disc</button><button id=\"method-usb\" class=\"flex-1 max-w-xs flex items-center justify-center gap-3 px-6 py-4 bg-gray-800 hover:bg-gray-700 text-white rounded-xl transition duration-200 font-semibold\"><img src=\"/static/icon/usb.svg\" alt=\"USB Loader\" class=\"w-5 h-5 invert\" />USB Loader GX</button></div><br>For more ways to connect, refer to the <strong><a href='https://wiki.hacks.guide/wiki/Wii:Cheats'>Hacks Guide Wiki</a></strong>."
+} %}
 
-{% set gecko_steps = [
+{% set usb_steps = [
+  start_step,
   {
     "icon": "search",
     "name": "Get the code ready!",
-    "html": "<p>Navigate to the title you want to patch using the search box on this site and download the corresponding <code class='bg-gray-100 text-gray-800 px-1.5 py-0.5 rounded font-mono text-sm'>.gct</code> patch file depending on your region.</p>"
-  },
-  {
-    "icon": "download",
-    "name": "Download the software!",
-    "html": "<p>Download the Gecko homebrew application from the <a href=\"https://oscwii.org/library/app/Gecko\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-500 hover:text-blue-600 underline\">Open Shop Channel</a> and install it on your Wii.</p>"
+    "html": "<p>Navigate to the title you want to patch using the search box on this site and download the corresponding <code class='bg-gray-100 text-gray-800 px-1.5 py-0.5 rounded font-mono text-sm'>.txt</code> patch file depending on your region.</p>"
   },
   {
     "icon": "folder",
     "name": "Organize the patch file",
-    "html": "<p>Place the Gecko code file in a <code class='bg-gray-100 text-gray-800 px-1.5 py-0.5 rounded font-mono text-sm'>codes</code> folder on the root of your SD Card. Create the folder if it doesn't exist.</p>"
+    "html": "<p>Place the Gecko code file in a <code class='bg-gray-100 text-gray-800 px-1.5 py-0.5 rounded font-mono text-sm'>txtcodes</code> folder on the root of your SD Card. Create the folder if it doesn't exist.</p>"
+  },
+  {
+    "icon": "globe",
+    "name": "Connect to the internet",
+    "html": "<img src=\"/static/img/guide/wii/connset.png\" alt=\"Connect to the internet\" class=\"w-full rounded-lg mb-3\"> <p>Make sure your Wii is connected. Go to <strong>Wii Settings → Internet → Connection Settings</strong> and set up your Wi-Fi, then press <code class='bg-gray-100 text-gray-800 px-1.5 py-0.5 rounded font-mono text-sm'>Test Connection</code>.</p>"
   },
   {
     "icon": "house",
-    "name": "Launch Gecko OS",
-    "html": "<p>Insert your SD card into your Wii and launch Gecko OS from the Homebrew Channel.</p>"
+    "name": "Launch USB Loader GX",
+    "html": "<p>Insert your SD card into your Wii and launch USB Loader GX from the Homebrew Channel.</p>"
+  },
+  {
+    "icon": "settings",
+    "name": "Configure the game",
+    "html": "<p>Select the game you want to play, and click \"Settings\". Press \"Ocarina\", and enable the WiiLink WFC code. Then, in \"Game Load\", ensure \"Ocarina\" is set to <code class='bg-gray-100 text-gray-800 px-1.5 py-0.5 rounded font-mono text-sm'>ON</code>, and \"Private Server\" is set to <code class='bg-gray-100 text-gray-800 px-1.5 py-0.5 rounded font-mono text-sm'>OFF</code>.</p>"
   },
   {
     "icon": "gamepad",
     "name": "Launch the game",
-    "html": "<p>Select \"Launch Game\" with the game you want to play inside the disc drive. Gecko will apply the patch automatically.</p>"
+    "html": "<p>Save your changes, and press \"Start\" to open the game!</p>"
   },
   {
     "icon": "check-circle",
@@ -42,11 +53,7 @@
 ] %}
 
 {% set disc_steps = [
-  {
-    "icon": "badge-question-mark",
-    "name": "How are you playing your game?",
-    "html": "<div class=\"flex flex-col sm:flex-row gap-3 justify-center\"><button id=\"method-disc\" class=\"flex-1 max-w-xs flex items-center justify-center gap-3 px-6 py-4 bg-gray-800 hover:bg-gray-700 text-white rounded-xl transition duration-200 font-semibold\"><img src=\"/static/icon/disc.svg\" alt=\"Game Disc\" class=\"w-5 h-5 invert\" />Game Disc</button><button id=\"method-usb\" class=\"flex-1 max-w-xs flex items-center justify-center gap-3 px-6 py-4 bg-gray-800 hover:bg-gray-700 text-white rounded-xl transition duration-200 font-semibold\"><img src=\"/static/icon/usb.svg\" alt=\"USB Loader\" class=\"w-5 h-5 invert\" />USB Loader</button></div>"
-  },
+  start_step,
   {
     "icon": "globe",
     "name": "Connect to the internet",
@@ -73,14 +80,6 @@
     "html": "<p>You're now connected to <strong>WiiLink WFC</strong>. If you need help, visit <code class='bg-gray-100 text-gray-800 px-1.5 py-0.5 rounded font-mono text-sm'>#wfc-support</code> on our Discord.</p>"
   }
 ] %}
-
-{% set usb_steps = [
-  {
-    "icon": "badge-question-mark",
-    "name": "How are you playing your game?",
-    "html": "<div class=\"flex flex-col sm:flex-row gap-3 justify-center\"><button id=\"method-disc\" class=\"flex-1 max-w-xs flex items-center justify-center gap-3 px-6 py-4 bg-gray-800 hover:bg-gray-700 text-white rounded-xl transition duration-200 font-semibold\"><img src=\"/static/icon/disc.svg\" alt=\"Game Disc\" class=\"w-5 h-5 invert\" />Game Disc (Launcher)</button><button id=\"method-usb\" class=\"flex-1 max-w-xs flex items-center justify-center gap-3 px-6 py-4 bg-gray-800 hover:bg-gray-700 text-white rounded-xl transition duration-200 font-semibold\"><img src=\"/static/icon/.svg\" alt=\"USB Loader\" class=\"w-5 h-5 invert\" />Game Disc (Gecko)</button></div>"
-  }
-] + gecko_steps %}
 
 {% set steps_json = disc_steps | tojson %}
 {% set carousel_id = 'guide' %}
@@ -184,8 +183,7 @@
 <script>
     const discSteps = {{ disc_steps | tojson | safe }};
     const usbSteps = {{ usb_steps | tojson | safe }};
-    const geckoSteps = {{ gecko_steps | tojson | safe }};
-    
+
     let currentSteps = discSteps;
     let current = 0;
     

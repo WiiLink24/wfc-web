@@ -36,6 +36,5 @@ def get_online_totals(online_stats):
 def get_special_template_for_game(gamespy_id):
     special_templates = {
         "mariokartwii": "groups-mariokartwii.html",
-        "smashbrosxwii": "groups-smashbrosxwii.html",
     }
     return special_templates.get(gamespy_id)

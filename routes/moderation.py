@@ -23,7 +23,7 @@ MODERATOR_GROUP_UUID = getattr(config, "moderator_group_uuid", "")
 
 PATCHES_DB_URL = getattr(config, "wfc_patches_db_url", None)
 PATCHES_STATIC_DIR = os.path.join(
-    os.path.dirname(os.path.dirname(__file__)), "static", "patches"
+    os.path.dirname(os.path.dirname(__file__)), "patches"
 )
 
 

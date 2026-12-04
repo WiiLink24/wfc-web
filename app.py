@@ -9,6 +9,7 @@ from routes.auth import auth_routes_bp, set_oidc, get_logged_in_user_info
 from routes.pages import pages_bp
 from routes.moderation import moderation_bp
 from routes.dummy import dummy_bp
+from routes.patches import patches_bp
 from urllib.parse import quote_plus
 
 app = Flask(__name__)
@@ -65,6 +66,7 @@ app.jinja_env.filters["markdown"] = _markdown_filter
 app.register_blueprint(auth_routes_bp)
 app.register_blueprint(pages_bp)
 app.register_blueprint(moderation_bp)
+app.register_blueprint(patches_bp)
 
 
 # Global error handlers

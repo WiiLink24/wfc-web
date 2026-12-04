@@ -252,23 +252,23 @@
                 <div class="flex flex-col gap-1">
                     {% for patch in patches.patch_ids %}
                     {% set region_char = patch[3] if patch|length > 3 else '' %}
-                    {% if region_char == 'E' %}{% set patch_region = 'NTSC-U' %}{% set patch_emoji = '🇺🇸' %}
-                    {% elif region_char == 'P' %}{% set patch_region = 'PAL' %}{% set patch_emoji = '🇪🇺' %}
-                    {% elif region_char == 'J' %}{% set patch_region = 'NTSC-J' %}{% set patch_emoji = '🇯🇵' %}
-                    {% elif region_char == 'K' %}{% set patch_region = 'NTSC-K' %}{% set patch_emoji = '🇰🇷' %}
+                    {% set game_id = game.game_id[:3] + region_char + game.game_id[4:] if patch[4] == "D" else game.game_id[:3] + region_char %}
+                    {% if region_char == 'E' %}{% set patch_emoji = '🇺🇸' %}
+                    {% elif region_char == 'P' %}{% set patch_emoji = '🇪🇺' %}
+                    {% elif region_char == 'J' %}{% set patch_emoji = '🇯🇵' %}
+                    {% elif region_char == 'K' %}{% set patch_emoji = '🇰🇷' %}
                     {% else %}{% set patch_region = 'Unknown' %}{% set patch_emoji = '🌍' %}
                     {% endif %}
                     <div class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-gray-900 transition">
                         <div class="flex items-center gap-2 min-w-0">
                             <span class="text-base">{{ patch_emoji }}</span>
-                            <span class="text-sm text-white truncate">{{ patch[:4] }}{{ patch[5:] }} ({{ patch_region
-                                }})</span>
+                            <span class="text-sm text-white truncate">{{ game_id }} ({{ patch }})</span>
                         </div>
                         <div class="flex items-center gap-1 flex-shrink-0">
                             <button onclick="downloadGCT('{{ patch }}', '/patches/{{ patch }}.txt')"
                                 class="text-xs px-2 py-1 rounded bg-gray-800 text-gray-200 hover:bg-gray-700 transition">.gct</button>
-                            <a href="/patches/{{ patch }}.txt" download
-                                class="text-xs px-2 py-1 rounded bg-gray-800 text-gray-200 hover:bg-gray-700 transition">.txt</a>
+                            <button onclick="formatTXT('{{ game_id }}', '/patches/{{ patch }}.txt', '{{ game.title_en }}')"
+                                class="text-xs px-2 py-1 rounded bg-gray-800 text-gray-200 hover:bg-gray-700 transition">.txt</button>
                         </div>
                     </div>
                     {% endfor %}
@@ -301,6 +301,31 @@
                 }
             });
 
+            function formatTXT(gameId, fileUrl, gameName) {
+                fetch(fileUrl)
+                    .then(function (response) {
+                        if (!response.ok) {
+                            throw new Error("Network response was not ok");
+                        }
+                        return response.text();
+                    })
+                    .then(function (code) {
+                        code = gameId + "\n" + gameName + "\n\nWiilink WFC [WiiLink Team]\n" + code;
+
+                        var blob = new Blob([code], { type: "application/octet-stream" });
+                        var url = window.URL.createObjectURL(blob);
+                        var link = document.createElement("a");
+                        link.href = url;
+                        link.download = gameId + ".txt";
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                    })
+                    .catch(function (error) {
+                        console.error("Error fetching the file:", error);
+                    });
+            }
+
             function downloadGCT(gameId, fileUrl) {
                 fetch(fileUrl)
                     .then(function (response) {
@@ -322,7 +347,6 @@
                         var url = window.URL.createObjectURL(blob);
                         var link = document.createElement("a");
                         link.href = url;
-                        gameId = gameId.slice(0, 4) + gameId.slice(5);
                         link.download = gameId + ".gct";
                         document.body.appendChild(link);
                         link.click();
@@ -353,7 +377,7 @@
         </script>
         {% endif %}
 
-        <a href="https://checkout.wiilink.ca/search?search={{ game.title_en }}&type=title" target="_blank"
+        <a href="https://checkout.wiilink.ca/search?search={{ game.game_id }}&type=title" target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center gap-2 mt-6 px-4 py-3 bg-green-600 hover:bg-green-700 text-white rounded-xl transition duration-200">
             <img src="/static/icon/external-link.svg" alt="Buy" class="w-5 h-5 invert" />

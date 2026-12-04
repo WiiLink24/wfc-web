@@ -22,9 +22,7 @@ from utils.utils import _run_query, _run_query_one, _execute
 MODERATOR_GROUP_UUID = getattr(config, "moderator_group_uuid", "")
 
 PATCHES_DB_URL = getattr(config, "wfc_patches_db_url", None)
-PATCHES_STATIC_DIR = os.path.join(
-    os.path.dirname(os.path.dirname(__file__)), "patches"
-)
+PATCHES_STATIC_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "patches")
 
 
 def moderator_required(f):

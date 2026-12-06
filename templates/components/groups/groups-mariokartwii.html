@@ -13,16 +13,33 @@
 <div id="mkw_special_container" class="space-y-6 w-full">
     {% for group in groups_data %}
     {% set rk = (group.rk or '')[:2] %}
-    {% if rk == 'vs' %}
-    {% set rk_label = 'Versus' %}
+    {% if rk.startswith('vs') %}
+    {% set rk_label = 'VS Race' %}
     {% set rk_color = 'bg-blue-600' %}
-    {% elif rk == 'bt' %}
+    {% elif rk.startswith('bt') %}
     {% set rk_label = 'Battle' %}
     {% set rk_color = 'bg-purple-600' %}
     {% else %}
-    {% set rk_label = 'Finding opponents' %}
-    {% set rk_color = 'bg-white/10' %}
+    {% set rk_label = '' %}
+    {% set rk_color = '' %}
     {% endif %}
+
+    {% if rk|length >= 2 %}
+    {% if rk[2] == '_' %}
+    {% set region = 'Regional' %}
+    {% else %}
+    {% set region = 'Worldwide' %}
+    {% endif %}
+    {% else %}
+    {% if group.host is not none and group.host != '' %}
+    {% if group.host in group.players %}
+    {% set region = group.players[group.host].name + "'s" %}
+    {% endif %}
+    {% else %}
+    {% set region = 'Private' %}
+    {% endif %}
+    {% endif %}
+
 
     {% if group.suspend %}
     {% set suspend_label = 'Not joinable' %}
@@ -32,25 +49,22 @@
     {% set suspend_color = 'bg-green-600' %}
     {% endif %}
 
-    {% set host_name = 'Awaiting host...' %}
-    {% if group.host is not none and group.host != '' %}
-    {% if group.host in group.players %}
-    {% set host_player = group.players[group.host] %}
-    {% set host_name="<span class='font-regular'><b>" ~
-        host_player.name ~ "</b>'s room</span>" %}
-    {% endif %}
+    {% if group.type == 'private' %}
+    {% set type_label = 'Private' %}
+    {% else %}
+    {% set type_label = 'Public' %}
     {% endif %}
     <div class="rounded-2xl bg-gray-900/40 p-4">
         <div class="flex items-start justify-between gap-4">
             <div class="min-w-0">
-                <div class="text-white font-semibold text-lg font-mii">{{ host_name|safe }}</div>
+                <div class="text-white font-semibold text-lg font-mii"><span class='font-regular'>{{ region }} room</span></div>
                 <div class="text-sm text-gray-400">ID: <span class="font-mono">{{ group.id }}</span> {% if group.created
                     %}• {{ group.created }}{% endif %}</div>
             </div>
             <div class="flex items-center gap-2">
                 <span class="px-3 py-1 text-sm rounded-full text-white {{ rk_color }}">{{ rk_label }}</span>
                 <span class="px-3 py-1 text-sm rounded-full text-white {{ suspend_color }}">{{ suspend_label }}</span>
-                <span class="px-3 py-1 text-sm rounded-full text-white bg-gray-700 capitalize">{{ group.type }}</span>
+                <span class="px-3 py-1 text-sm rounded-full text-white bg-gray-700">{{ type_label }}</span>
             </div>
         </div>
 

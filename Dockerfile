@@ -21,4 +21,4 @@ USER server
 
 ENV FLASK_APP app.py
 EXPOSE 8080
-ENTRYPOINT ["gunicorn", "-b", ":8080", "--access-logfile", "-", "--error-logfile", "-", "app:app"]
+ENTRYPOINT ["gunicorn", "-b", ":8080", "--worker-class", "gthread", "--workers", "1", "--threads", "8", "--timeout", "60", "--access-logfile", "-", "--error-logfile", "-", "app:app"]

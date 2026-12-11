@@ -175,9 +175,8 @@ def online_game(gamespy_id):
 @pages_bp.route("/api/online/<gamespy_id>")
 def api_online_game(gamespy_id):
     stats_list = fetch_online_wfc_games(gamespy_id)
-    if stats_list:
-        return {stats_list[0]}
-    return {None}
+    stats = stats_list[0] if stats_list else None
+    return {"success": stats is not None, "live_stats": stats}
 
 
 @pages_bp.route("/online/<game_name>/<room_name>")

@@ -13,7 +13,7 @@
     {% endblock %}
     <link rel="icon" href="/static/icon/favicon.png" type="image/png" />
     <title>{% block title %}{% endblock %}</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tailwind.css') }}" />
     <style>
         @view-transition {
             navigation: auto;
@@ -287,7 +287,7 @@
             </div>
         </div>
         <div id="sidebarOverlay" class="fixed inset-0 bg-gray-900/30 z-30 hidden md:hidden"></div>
-        <div class="mt-10 sm:mt-0 w-full md:ml-[300px] md:w-[calc(100%-300px)] min-h-screen sm:p-6">
+        <div class="mt-10 sm:mt-0 w-full md:ml-[300px] md:w-[calc(100%-300px)] max-w-[1000px] lg:relative lg:left-1/2 lg:translate-x-[calc(-50%_-_150px)] min-h-screen sm:p-6">
             {% with messages = get_flashed_messages() %}
             {% for message in messages %}
             <div class="bg-yellow-500/20 border border-yellow-600/30 text-yellow-200 px-4 py-3 rounded-lg mb-6">

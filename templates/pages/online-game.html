@@ -118,29 +118,50 @@
                 </span>
                 {% endfor %}
             </span>
-            <span class="ml-3"><b>{{ live_stats.players_online }}</b> online</span>
+            <span class="ml-3"><b id="players-online-count">{{ live_stats.players_online }}</b> online</span>
         </span>
         {% else %}
         <span class="flex items-center gap-1">
             <img src="/static/icon/globe.svg" alt="Online Players" class="h-5 inline invert" />
-            <b>0</b> Online
+            <b id="players-online-count">0</b> Online
         </span>
         {% endif %}
     </span>
     <span id="groups" class="flex items-center gap-1"><img src="/static/icon/users.svg" alt="Rooms"
-            class="h-5 inline invert" /> <b>{{ live_stats.groups if live_stats else 0 }}</b> Rooms</span>
+            class="h-5 inline invert" /> <b id="groups-count">{{ live_stats.groups if live_stats else 0 }}</b> Rooms</span>
     <span id="active" class="flex items-center gap-1"><img src="/static/icon/gamepad.svg" alt="Active"
-            class="h-5 inline invert" /> <b>{{ live_stats.active if live_stats else 0 }}</b> Active</span>
+            class="h-5 inline invert" /> <b id="active-count">{{ live_stats.active if live_stats else 0 }}</b> Active</span>
     </span>
     <script>
+        const PLAYER_COLORS = ['#f87171', '#fbbf24', '#34d399', '#60a5fa', '#a78bfa', '#f472b6', '#facc15', '#38bdf8', '#4ade80', '#f472b6'];
+        const MAX_PLAYER_ICONS = 50;
+        let lastPlayerCount = {{ live_stats.players_online if live_stats else 0 }};
+
+        function renderPlayersOnline(count) {
+            if (count === lastPlayerCount) return;
+            lastPlayerCount = count;
+            const el = document.getElementById('players-online');
+            if (count > 0) {
+                let icons = '';
+                const shown = Math.min(count, MAX_PLAYER_ICONS);
+                for (let i = 0; i < shown; i++) {
+                    const color = PLAYER_COLORS[Math.floor(Math.random() * PLAYER_COLORS.length)];
+                    icons += `<span class="w-2 h-5 relative"><div class="w-5 h-5 rounded-full absolute animate-jump" style="background: ${color}; border: 2px solid rgb(14 21 35); animation-delay: ${(i * 0.2).toFixed(2)}s; animation-iteration-count: infinite; animation-name: jump, none; animation-fill-mode: both; animation-timing-function: ease-in-out;"></div></span>`;
+                }
+                el.innerHTML = `<span class="flex items-center gap-1"><span class="flex items-center gap-1">${icons}</span><span class="ml-3"><b>${count}</b> online</span></span>`;
+            } else {
+                el.innerHTML = `<span class="flex items-center gap-1"><img src="/static/icon/globe.svg" alt="Online Players" class="h-5 inline invert" /><b>0</b> Online</span>`;
+            }
+        }
+
         function updateLivePlayerData() {
             fetch('/api/online/{{ game.gamespy_id }}')
                 .then(r => r.json())
                 .then(data => {
                     if (data.success && data.live_stats) {
-                        document.getElementById('players-online').textContent = data.live_stats.players_online;
-                        document.getElementById('groups').textContent = data.live_stats.groups;
-                        document.getElementById('active').textContent = data.live_stats.active;
+                        renderPlayersOnline(data.live_stats.players_online);
+                        document.getElementById('groups-count').textContent = data.live_stats.groups;
+                        document.getElementById('active-count').textContent = data.live_stats.active;
                     }
                 });
         }

@@ -1,4 +1,5 @@
-import * as THREE from '/static/js/three.js';
+import * as THREE from 'three';
+import Globe from 'globe.gl';
 
 const N = 10;
 

@@ -77,11 +77,7 @@
                         </span>
                         {% endfor %}
                     </span>
-                    {% if rec.players_online > max_icons %}
-                    <span class="ml-3"><b>+{{ rec.players_online - max_icons }}</b> online</span>
-                    {% else %}
                     <span class="ml-3"><b>{{ rec.players_online }}</b> online</span>
-                    {% endif %}
                 </span>
                 <div class="flex flex-row items-center gap-4">
                     <span class="flex items-center gap-1">

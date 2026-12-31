@@ -43,7 +43,12 @@
         }
     }
 
-    .animate-jump {
+    .card .animate-jump {
+        animation: none;
+    }
+
+    .card:hover .animate-jump,
+    .card:focus-visible .animate-jump {
         animation: jump 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
 

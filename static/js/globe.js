@@ -3,21 +3,91 @@ import Globe from 'globe.gl';
 
 const N = 10;
 
-  let cities = [
-    { name: "New York", lat: 40.7128, lng: -74.006 },
-    { name: "Tokyo", lat: 35.6895, lng: 139.6917 },
-    { name: "Sydney", lat: -33.8688, lng: 151.2093 },
-    { name: "Rio de Janeiro", lat: -22.9068, lng: -43.1729 },
-    { name: "Cape Town", lat: -33.9249, lng: 18.4241 },
-    { name: "Beijing", lat: 39.9042, lng: 116.4074 },
-    { name: "Cairo", lat: 30.0444, lng: 31.2357 },
-    { name: "Madrid", lat: 40.4168, lng: -3.7038 },
-    { name: "Los Angeles", lat: 34.0522, lng: -118.2437 },
-    { name: "Houston", lat: 29.7604, lng: -95.3698 },
-    { name: "Lagos", lat: 6.5244, lng: 3.3792 },
-    { name: "Nairobi", lat: -1.286389, lng: 36.817223 },
-    { name: "Buenos Aires", lat: -34.6037, lng: -58.3816 },
-    { name: "Quito", lat: -0.1807, lng: -78.4678 },
+  const globeEl = document.getElementById("globeViz");
+  if (!globeEl) {
+    throw new Error("Missing #globeViz element");
+  }
+
+  const isInteractive = globeEl.dataset.interactive !== "false";
+  const isHeaderMode = globeEl.dataset.mode === "header";
+
+  // Equally spaced latitude/longitude bands across Northern and Southern hemispheres
+  const bands = [
+    { lat: 15, count: 8, offset: 22.5 },
+    { lat: -15, count: 8, offset: 0 },
+    { lat: 38, count: 6, offset: 30 },
+    { lat: -38, count: 6, offset: 0 },
+    { lat: 58, count: 4, offset: 45 },
+    { lat: -58, count: 4, offset: 0 },
+  ];
+
+  const northCities = [];
+  const southCities = [];
+  for (const { lat, count, offset } of bands) {
+    const step = 360 / count;
+    for (let i = 0; i < count; i++) {
+      let lng = -180 + offset + i * step;
+      if (lng > 180) lng -= 360;
+      const point = { lat, lng };
+      if (lat > 0) northCities.push(point);
+      else southCities.push(point);
+    }
+  }
+
+  // Interleave North and South points so faces, games, and arcs distribute evenly
+  const cities = [];
+  for (let i = 0; i < northCities.length; i++) {
+    cities.push(northCities[i], southCities[i]);
+  }
+
+  const names = [
+    "Jess",
+    "Alex",
+    "Alex",
+    "Giustino",
+    "Pablo",
+    "oscie",
+    "Luna",
+    "diego",
+    "Sketch",
+    "Palapeli",
+    "Nova",
+    "Kouacc",
+    "Philemax",
+    "Jau",
+    "Matthe815",
+  ];
+  const games = [
+    "Samba de Amigo",
+    "UNO WiiWare",
+    "Tetris Party",
+    "Inazuma Eleven Go",
+    "Mario Kart Wii",
+    "Wii Chess",
+    "Super Smash Bros. Brawl",
+  ];
+  const faces = [
+    "jess.png",
+    "alexb.png",
+    "alexv.png",
+    "idk.png",
+    "pablo.png",
+    "oscie.png",
+    "luna.png",
+    "diego.png",
+    "palapeli.png",
+    "nova.png",
+    "kouacc.png",
+    "matthe.png",
+  ];
+  const icons = [
+    "samba.png",
+    "uno.png",
+    "tetrisparty.png",
+    "inazuma.png",
+    "mkw.png",
+    "chess.png",
+    "smash.png",
   ];
 
   let gData = cities.map((city, i) => {
@@ -26,59 +96,13 @@ const N = 10;
       lng: city.lng,
       startLat: city.lat,
       startLng: city.lng,
-      name: [
-        "Jess",
-        "Alex",
-        "Alex",
-        "Giustino",
-        "Pablo",
-        "oscie",
-        "Luna",
-        "diego",
-        "Sketch",
-        "Palapeli",
-        "Nova",
-        "Kouacc",
-        "Philemax",
-        "Jau",
-        "Matthe815",
-      ][i % 14],
-      game: [
-        "Samba de Amigo",
-        "UNO WiiWare",
-        "Tetris Party",
-        "Inazuma Eleven Go",
-        "Mario Kart Wii",
-        "Wii Chess",
-        "Super Smash Bros. Brawl",
-      ][i % 7],
-      isOpen: [false, true, false, true, false, false, true, false][i % 8],
-      faces: [
-        "jess.png",
-        "alexb.png",
-        "alexv.png",
-        "idk.png",
-        "pablo.png",
-        "oscie.png",
-        "luna.png",
-        "diego.png",
-        "idk.png",
-        "palapeli.png",
-        "nova.png",
-        "kouacc.png",
-        "alexv.png",
-        "alexv.png",
-        "matthe.png",
-      ][i % 14],
-      icons: [
-        "samba.png",
-        "uno.png",
-        "tetrisparty.png",
-        "inazuma.png",
-        "mkw.png",
-        "chess.png",
-        "smash.png",
-      ][i % 7],
+      name: names[i % names.length],
+      game: games[i % games.length],
+      isOpen: isHeaderMode
+        ? false
+        : [false, true, false, true, false, false, true, false][i % 8],
+      faces: faces[i % faces.length],
+      icons: icons[i % icons.length],
     };
   });
 
@@ -116,12 +140,26 @@ const N = 10;
     };
   });
 
-  const world = Globe({ animateIn: false })(document.getElementById("globeViz"))
+  const world = Globe({ animateIn: false })(globeEl)
     .globeImageUrl("/static/img/globe/earth.jpg")
     .bumpImageUrl("/static/img/globe/bump.jpg")
     .htmlElementsData(gData)
     .htmlElement((d) => {
       const el = document.createElement("div");
+      if (isHeaderMode) {
+        el.innerHTML =
+          "<div style='display:inline-flex; align-items:flex-start; opacity:0.85; transform:scale(0.65); position:relative;'>" +
+          "<img style='filter:drop-shadow(0px 0px 20px #ffffff50); width:60px; height:auto;' src='/static/img/miis/" +
+          d.faces +
+          "' alt=''>" +
+          "<img style='width:34px; height:34px; transform:translate(-14px, -10px);' src='/static/img/games/" +
+          d.icons +
+          "' alt=''>" +
+          "</div>";
+        el.style.pointerEvents = "none";
+        return el;
+      }
+
       let isOpened = d.isOpen ? "block" : "none";
       let isClosed = d.isOpen ? "none" : "block";
       let size = d.isOpen ? "100%" : "60%";
@@ -153,9 +191,13 @@ const N = 10;
         d.icons +
         "' alt='Game icon'></div>";
       el.style.width = `${size2}px`;
+      if (!isInteractive) {
+        el.style.pointerEvents = "none";
+      }
       return el;
     })
     .backgroundColor("#ffffff00")
+    .enablePointerInteraction(isInteractive)
     .arcsData(gData2.filter((_, index) => index < gData2.length / 1))
     .arcColor(() => "rgba(118, 118, 238, 0.5)")
     .arcStroke(0.7)
@@ -168,10 +210,27 @@ const N = 10;
     .ringPropagationSpeed(1)
     .ringRepeatPeriod(0.1);
 
+  if (isHeaderMode) {
+    const updateHeaderSize = () => {
+      const size = Math.min(
+        1230,
+        Math.max(780, Math.round(window.innerWidth * 0.975)),
+      );
+      world.width(size).height(size);
+    };
+    updateHeaderSize();
+    window.addEventListener("resize", updateHeaderSize);
+  }
+
   // Auto-rotate
-  world.controls().autoRotate = true;
-  world.controls().enableZoom = false;
-  world.controls().autoRotateSpeed = 0.25;
+  const controls = world.controls();
+  controls.autoRotate = true;
+  controls.enableZoom = false;
+  controls.autoRotateSpeed = 0.25;
+  if (!isInteractive) {
+    controls.enableRotate = false;
+    controls.enablePan = false;
+  }
 
   // Add clouds sphere
   const CLOUDS_IMG_URL = "/static/img/globe/clouds.png";

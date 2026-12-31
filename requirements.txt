@@ -1,6 +1,7 @@
 flask
 Flask-Session
 flask_oidc
+Authlib<1.10.0
 psycopg2-binary
 black
 apscheduler

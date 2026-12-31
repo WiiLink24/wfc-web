@@ -34,7 +34,7 @@
         {% if query %}
         {% if results %}
         <h2 class="text-lg text-white mb-4">Results for "<b>{{ query }}</b>"</h2>
-        <div class="grid gap-6">
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {% for rec in results %}
             <div class="stagger-fade hover:z-10 z-0 relative" style="animation-delay: {{ loop.index0 * 60 }}ms;">
                 {% include "components/generic_game_card.html" %}

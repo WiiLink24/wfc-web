@@ -1,14 +1,15 @@
 {% set cover = namespace(url='', fallback='') %}
 {% set cover_game = rec %}
 {% include "components/game_cover_vars.html" %}
+{% set cover_aspect = 'aspect-[10/9]' if rec.game_type == 'DS' else 'aspect-[5/7]' %}
 <a href="/online/{{ rec.gamespy_id }}" title="{{ rec.title_en }}" aria-label="{{ rec.title_en }}"
     class="card block no-underline" tabindex="0" id="card-{{ rec.gamespy_id }}"
     onclick="activateTransition('{{ rec.gamespy_id }}')">
     <div
         class="relative rounded-md border border-gray-800 bg-gray-900 shadow-lg overflow-hidden hover:border-gray-400 hover:scale-105 hover:-translate-y-1 hover:shadow-2xl transition duration-200 w-full cursor-pointer">
         <img src="{{ cover.url }}" alt="{{ rec.title_en }} Cover" data-cover-img data-fallback="{{ cover.fallback }}"
-            onerror="if (!this.dataset.tried && this.dataset.fallback) { this.dataset.tried = '1'; this.src = this.dataset.fallback; } else { var placeholder = document.createElement('div'); placeholder.className = 'w-full aspect-[5/7] bg-gray-800 flex items-center justify-center p-3 text-center text-xs text-gray-400'; placeholder.textContent = this.alt.replace(/ Cover$/, ''); this.parentNode.replaceChild(placeholder, this); }"
-            class="w-full aspect-[5/7] object-cover block">
+            onerror="if (!this.dataset.tried && this.dataset.fallback) { this.dataset.tried = '1'; this.src = this.dataset.fallback; } else { var placeholder = document.createElement('div'); placeholder.className = 'w-full {{ cover_aspect }} bg-gray-800 flex items-center justify-center p-3 text-center text-xs text-gray-400'; placeholder.textContent = this.alt.replace(/ Cover$/, ''); this.parentNode.replaceChild(placeholder, this); }"
+            class="w-full {{ cover_aspect }} object-cover block">
         {% if rec.players_online and rec.players_online > 0 %}
         {% set max_icons = 5 %}
         {% set dot_count = rec.players_online if rec.players_online < max_icons else max_icons %}
